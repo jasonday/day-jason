@@ -58,7 +58,7 @@ h3::before { content: "h3" / ""; }
   .hero { grid-template-columns: 5fr 7fr; }
   .hero h1 { grid-column: 1 / -1; }
   .hero .duo { border: 0; border-right: var(--b); }
-  .hero p { align-self: end; }
+  .hero p {  }
 }
 
 .slab { background: var(--ink); color: var(--ground); padding: var(--p); font-size: var(--title); display: flex; justify-content: space-between; align-items: start; }
