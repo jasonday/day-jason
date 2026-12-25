@@ -5,4 +5,17 @@ eleventyExcludeFromCollections: true
 User-agent: *
 Disallow: /admin/
 
+# Crawlers blocked on the previous site too.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
 Sitemap: {{ site.url }}/sitemap.xml
