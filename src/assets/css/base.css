@@ -1,0 +1,74 @@
+/* Reset, focus, and how images take on the page color.
+   Colors only ever come from lib/palette.js, as custom properties. */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+* { margin: 0; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { background: var(--ground); color: var(--ink); overflow-wrap: break-word; }
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .16em; }
+ul[class], ol[class], nav ul, .toc ol, .specimen ul { list-style: none; padding: 0; }
+h1, h2, h3, h4 { text-wrap: balance; font-size: 1em; }
+h1 .main, h1 .sub, .item-title .main, .item-title .sub { display: block; }
+pre { overflow-x: auto; }
+main:focus { outline: 0; box-shadow: none; }
+/* Shades for SVG artwork. Inside the SVG, currentColor is the page's text color;
+   these classes switch it to another shade of the same page color. */
+.page-soft { color: var(--ink-soft); }
+.page-light { color: var(--surface); }
+.page-dark { color: var(--deep); }
+
+/* Added to links that leave the site by lib/external-links.js. */
+.external-end { white-space: nowrap; }
+.external-icon { display: inline-block; width: .7em; height: .7em; margin-left: .25em; vertical-align: baseline; }
+
+/* Two-color focus ring. Black and white together show up on any page color, because
+   at least one of them always has 4.5:1 contrast with what is behind it.
+   --ring is the width of each band. Black is a real outline, so it survives forced colors. */
+:root { --ring: 3px; }
+:focus-visible { outline: var(--ring) solid #000; outline-offset: var(--ring); box-shadow: 0 0 0 var(--ring) #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+::selection { background: var(--ink); color: var(--ground); }
+
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 0; top: 0; z-index: 20; padding: 1rem 1.25rem; background: var(--deep); color: var(--on-deep); transform: translateY(-110%); }
+.skip:focus { transform: none; outline-offset: calc(var(--ring) * -1); box-shadow: inset 0 0 0 calc(var(--ring) * 2) #fff; }
+.item { background: var(--ground); color: var(--ink); }
+
+/* Two-tone printing: whites become the page color, blacks become its darkest shade. */
+.duo { position: relative; isolation: isolate; overflow: hidden; background: var(--plate); }
+.duo img { width: 100%; filter: grayscale(1) brightness(var(--exposure, 1)) contrast(1.15); mix-blend-mode: multiply; }
+.duo::after { content: ""; position: absolute; inset: 0; background: var(--deep); mix-blend-mode: lighten; pointer-events: none; }
+/* Artwork that already uses the page's colors is drawn straight onto the page. */
+.duo:has(> .art) { background: var(--ground); }
+.duo:has(> .art)::after { display: none; }
+.duo > .art { width: 100%; }
+
+/* Body images carry information (charts, screenshots), so they keep their own colors. */
+.prose img, .gallery img { background: #fff; }
+.prose figure img { padding: 1rem; width: 100%; }
+.prose > * + * { margin-top: 1.25em; }
+.prose li + li { margin-top: .6em; }
+.prose li > p { margin: 0; }
+.prose hr { border: 0; border-top: 2px solid var(--line); margin-block: 2.5em; }
+.prose blockquote p + p { margin-top: .75em; }
+.gallery { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.gallery img { width: 100%; }
+figcaption { margin-top: .75rem; }
+
+/* Reader's choice of black and white. Outranks every page and item color. */
+[data-mono], [data-mono] .item {
+  --ground: #fff !important; --ink: #000 !important; --ink-soft: #000 !important; --line: #000 !important;
+  --surface: #fff !important; --surface-ink: #000 !important; --surface-soft: #000 !important;
+  --deep: #000 !important; --on-deep: #fff !important; --mark: #000 !important; --mark-ink: #fff !important;
+  --plate: #fff !important; --ink-max: #000 !important;
+}
+[data-mono] .chip { display: none; }
+
+@media (prefers-contrast: more) {
+  :root, .item { --ink: var(--ink-max) !important; --ink-soft: var(--ink-max) !important; --line: var(--ink-max) !important; --surface-ink: #000 !important; --surface-soft: #000 !important; --on-deep: #fff !important; }
+}
+@media (forced-colors: active) {
+  .duo img { filter: none; mix-blend-mode: normal; }
+  .duo::after { display: none; }
+}
+@media print { .top nav, .mono, .foot, .next, .skip, .toc { display: none; } }

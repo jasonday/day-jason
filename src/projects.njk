@@ -1,0 +1,9 @@
+---
+layout: base.njk
+title: Projects
+kind: list
+permalink: /projects/
+description: Everything in Projects, newest first.
+---
+{% set items = collections.projects | newest %}
+{% include "list.njk" %}

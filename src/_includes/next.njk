@@ -1,0 +1,3 @@
+{% set pool = (collections.posts if kind == "post" else collections.projects) | newest %}
+{% set item = pool | nextAfter(page.url) %}
+{% if item and kind != "page" %}<aside class="next" aria-labelledby="next-title"><h2 id="next-title" class="next-label">Read next</h2>{% set level = 3 %}{% include "item.njk" %}</aside>{% endif %}

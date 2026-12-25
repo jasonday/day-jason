@@ -1,0 +1,10 @@
+<section class="specimen" aria-labelledby="specimen-title">
+  <h2 id="specimen-title">This page is <span data-ground>{{ pageColor }}</span></h2>
+  <ul>
+    {% for p in pageColor | paletteReport -%}
+    <li style="background:var(--{{ p.bg }});color:var(--{{ 'ink' if p.name == 'Lines' else p.fg }})"{% if p.name == 'Lines' %} class="lines"{% endif %}>
+      <span>{{ p.name }}</span> <strong data-ratio="{{ p.fg }} {{ p.bg }}">{{ p.ratio }}</strong>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

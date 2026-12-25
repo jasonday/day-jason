@@ -1,0 +1,7 @@
+<div class="hero">
+  <h1>{{ site.headline }}</h1>
+  <div class="duo" style="--exposure:{{ site.portrait | exposure }}"><img src="{{ site.portrait }}" alt="{{ site.portraitAlt }}" loading="eager"></div>
+  <p>{{ site.intro }}</p>
+</div>
+<section aria-labelledby="writing"><h2 id="writing" class="slab">Writing</h2>
+{% for item in collections.posts | newest %}{% set level = 3 %}{% include "item.njk" %}{% endfor %}</section>

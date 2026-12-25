@@ -1,0 +1,9 @@
+{# One entry in a list. Needs: item, level.
+   Carries its own page color. #}
+{% set t = item.data.title | titleParts %}{% set c = item.data.color or site.color %}
+<article class="item" style="{{ c | paletteVars }}">
+  <h{{ level }} class="item-title"><a href="{{ item.url }}"><span class="main">{{ t.main }}</span>{% if t.sub %}<span class="vh">: </span><span class="sub">{{ t.sub }}</span>{% endif %}</a></h{{ level }}>
+  {% if item.data.kind == "post" %}<p class="when"><time datetime="{{ item.date | isoDate }}">{{ item.date | readableDate }}</time></p>{% endif %}
+  <p class="what">{{ item.data.description }}</p>
+  <p class="chip" aria-hidden="true">{{ c }}</p>
+</article>

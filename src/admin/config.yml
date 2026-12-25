@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: jasonday/day-jason
+  branch: main
+
+site_url: https://jasonbyday.com
+media_folder: src/assets/images
+public_folder: /assets/images
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Post
+    icon: article
+    folder: src/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{title}}'
+    preview_path: 'blog/{{slug}}/'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string, hint: 'Words after a colon become the smaller second line.' }
+      - { name: description, label: Summary, widget: text, hint: 'Shown in lists, search results and link previews.' }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - &color
+        name: color
+        label: Page color
+        widget: page-color
+        required: false
+        hint: 'Becomes the background exactly as picked. Text and accents are worked out from it. Leave empty for the site color.'
+      - { name: tags, label: Topics, widget: list, required: false }
+      - { name: image, label: Main image, widget: image, required: false, hint: 'Printed in the page color.' }
+      - &alt { name: imageAlt, label: Main image description, widget: string, required: false, hint: 'Alt text. Needed whenever there is a main image.' }
+      - { name: draft, label: Draft, widget: boolean, required: false, default: false, hint: 'Drafts are left out of the published site.' }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    icon: work
+    folder: src/projects
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{title}}'
+    preview_path: 'projects/{{slug}}/'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - *color
+      - { name: image, label: Main image, widget: image, required: false }
+      - *alt
+      - name: gallery
+        label: Gallery
+        label_singular: Image
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Image, widget: image }
+          - { name: alt, label: Image description, widget: string }
+          - { name: caption, label: Caption, widget: string }
+      - { name: draft, label: Draft, widget: boolean, required: false, default: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    icon: description
+    folder: src/pages
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{title}}'
+    preview_path: '{{slug}}/'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - *color
+      - { name: body, label: Text, widget: markdown }
+
+singletons:
+  - name: site
+    label: Site and home page
+    icon: settings
+    file: src/_data/site.json
+    fields:
+      - { <<: *color, label: Home and default page color, required: true, hint: 'Used on the home page, lists, and any page without its own color.' }
+      - { name: headline, label: Home headline, widget: string }
+      - { name: intro, label: Home introduction, widget: text }
+      - { name: portrait, label: Portrait, widget: image }
+      - { name: portraitAlt, label: Portrait description, widget: string }
+      - { name: name, label: Site name, widget: string }
+      - { name: author, label: Author, widget: string }
+      - { name: url, label: Site address, widget: string }
+      - { name: description, label: Site summary, widget: text }
+      - name: links
+        label: Links elsewhere
+        label_singular: Link
+        widget: list
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: Address, widget: string }

@@ -1,0 +1,1 @@
+{% for tag in tags %}{% if tag in collections.topics %}<a href="/tags/{{ tag | slugify }}/">{{ tag | capitalize }}</a>{% endif %}{% endfor %}

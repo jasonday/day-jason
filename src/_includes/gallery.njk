@@ -1,0 +1,4 @@
+{% if gallery %}<section class="gallery" aria-label="Gallery">
+  {% for g in gallery %}<figure><img src="{{ g.image }}" alt="{{ g.alt }}"><figcaption>{{ g.caption }}</figcaption></figure>
+  {% endfor %}
+</section>{% endif %}

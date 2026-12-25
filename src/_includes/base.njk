@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set fullTitle = site.name if page.url == "/" else title + " | " + site.name -%}
+  <title>{{ fullTitle }}</title>
+  {% set summary = description or site.description -%}
+  <meta name="description" content="{{ summary }}">
+  {% if page.url %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ summary }}">
+  <meta property="og:type" content="{{ 'article' if kind == 'post' else 'website' }}">
+  {% if image %}<meta property="og:image" content="{{ site.url }}{{ image }}">
+  <meta property="og:image:alt" content="{{ imageAlt }}">{% endif %}
+  <meta name="theme-color" content="{{ pageColor }}">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="Atom feed">
+  <link rel="alternate" href="/feed.json" type="application/feed+json" title="JSON feed">
+  <style>:root{ {{- pageColor | paletteVars | safe -}} }</style>
+  <script>document.documentElement.classList.add('js');if(/(?:^|; )mono=1(?:;|$)/.test(document.cookie))document.documentElement.setAttribute('data-mono','')</script>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="module" src="/assets/js/mono.js"></script>
+</head>
+<body class="is-{{ kind or 'home' }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="name" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.name }}</a>
+    <nav aria-label="Main">
+      <ul>
+        {% for link in [{ t: "Blog", u: "/blog/" }, { t: "Projects", u: "/projects/" }] -%}
+        <li><a href="{{ link.u }}"{% if page.url == link.u %} aria-current="page"{% elif page.url and link.u in page.url %} aria-current="true"{% endif %}>{{ link.t }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <button type="button" class="mono" aria-pressed="false" title="Black and white">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg>
+      <span class="vh">Black and white</span>
+    </button>
+  </header>
+  <main id="main" tabindex="-1">
+{{ content | safe }}
+  </main>
+  <footer class="foot">
+    {% include "specimen.njk" %}
+    <nav aria-label="Elsewhere">
+      <ul>
+        {% for link in site.links %}<li><a href="{{ link.url }}" rel="me">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <nav aria-label="Site information">
+      <ul>
+        <li><a href="/accessibility/">Accessibility</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/tags/">Topics</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

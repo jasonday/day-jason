@@ -1,0 +1,9 @@
+---
+layout: base.njk
+title: Topics
+kind: page
+permalink: /tags/
+description: Every topic on this site.
+---
+{% set content %}<ul>{% for t in collections.topics %}<li><a href="/tags/{{ t | slugify }}/">{{ t | capitalize }}</a></li>{% endfor %}</ul>{% endset %}
+{% include "article-body.njk" %}

@@ -1,0 +1,1 @@
+{% set t = title | titleParts %}<h1>{% if t.sub %}<span class="main">{{ t.main }}<span class="vh">: </span></span><span class="sub">{{ t.sub }}</span>{% else %}<span class="main">{{ title }}</span>{% endif %}</h1>

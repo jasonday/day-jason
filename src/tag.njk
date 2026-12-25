@@ -1,0 +1,11 @@
+---
+layout: base.njk
+kind: list
+pagination: { data: collections.topics, size: 1, alias: topic }
+permalink: /tags/{{ topic | slugify }}/
+eleventyComputed:
+  title: "{{ topic | capitalize }}"
+  description: "Writing about {{ topic }}."
+---
+{% set items = collections.posts | withTag(topic) | newest %}
+{% include "list.njk" %}
