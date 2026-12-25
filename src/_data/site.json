@@ -1,17 +1,29 @@
 {
-  "name": "Jason by Day",
-  "author": "Jason Day",
-  "url": "https://jasonbyday.com",
-  "color": "#d69a2d",
+  "color": "#d9d2c5",
   "headline": "Progress in Works",
-  "description": "Jason Day's progress in works. Consulting, writing, speaking. Accessibility, inclusive design, and otherwise meandering ramblings.",
   "intro": "The concept of \"progress in works\" is a reflection of moving the work forward - mine, yours, and the ever-evolving state of accessibility & inclusive design. This site, my writing, and my own perspectives are all in progress, constantly shifting as we push for better, more thoughtful digital experiences.",
   "portrait": "/assets/images/jason-day-halftone.jpg",
   "portraitAlt": "Halftone portrait of Jason Day, laughing, in glasses and a dark collared shirt",
+  "name": "Jason by Day",
+  "author": "Jason Day",
+  "url": "https://jasonbyday.com",
+  "description": "Jason Day's progress in works. Consulting, writing, speaking. Accessibility, inclusive design, and otherwise meandering ramblings.",
   "links": [
-    { "label": "LinkedIn", "url": "https://linkedin.com/in/jasonbday" },
-    { "label": "Bluesky", "url": "https://bsky.app/profile/jasonbyday.bsky.social" },
-    { "label": "Mastodon", "url": "https://mastodon.social/@jasonday" },
-    { "label": "GitHub", "url": "https://github.com/jasonday" }
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/jasonbday"
+    },
+    {
+      "label": "Bluesky",
+      "url": "https://bsky.app/profile/jasonbyday.bsky.social"
+    },
+    {
+      "label": "Mastodon",
+      "url": "https://mastodon.social/@jasonday"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/jasonday"
+    }
   ]
 }
