@@ -28,8 +28,13 @@
   <header class="top">
     <a class="name" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.name }}</a>
     <nav aria-label="Main">
-      <ul>
+      <!-- <ul>
         {% for link in [{ t: "Blog", u: "/blog/" }, { t: "Projects", u: "/projects/" }] -%}
+        <li><a href="{{ link.u }}"{% if page.url == link.u %} aria-current="page"{% elif page.url and link.u in page.url %} aria-current="true"{% endif %}>{{ link.t }}</a></li>
+        {% endfor %}
+      </ul>-->
+       <ul>
+        {% for link in [{ t: "Blog", u: "/blog/" }] -%}
         <li><a href="{{ link.u }}"{% if page.url == link.u %} aria-current="page"{% elif page.url and link.u in page.url %} aria-current="true"{% endif %}>{{ link.t }}</a></li>
         {% endfor %}
       </ul>
