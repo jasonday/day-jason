@@ -1,91 +1,99 @@
 ---
 title: "The Accessibility Blame Game: The Fallacy of the 'Lazy Developer'"
-description: "In the digital accessibility industry, a pervasive narrative persists - 'If only developers cared more about accessibility...'. But this narrative is unfair, and it misrepresents the real problem."
+description: In the digital accessibility industry, a pervasive narrative persists - 'If only developers cared more about accessibility...'. But this narrative is unfair, and it misrepresents the real problem.
 date: 2025-03-04
-color: "#ff7a4d"
+color: '#ff7a4d'
 tags:
-  - "accessibility"
-image: "/assets/images/blog/sloth.jpg"
-imageAlt: "A sloth, sitting at their computer with a bored look, rendered in dark halftone over red"
+  - accessibility
+image: /assets/images/blog/sloth.jpg
+imageAlt: A sloth, sitting at their computer with a bored look, rendered in dark halftone over red
+draft: false
 ---
 
-In the digital accessibility industry, a pervasive narrative persists: "If only developers cared more about accessibility...". But this narrative is unfair, and it misrepresents the real problem. Accessibility failures are rarely about individual laziness; they stem from systemic organizational shortcomings. This article examines why blaming developers is counterproductive and proposes a holistic approach to improving digital accessibility across organizations.
+As accessibility professionals, how often have you said or heard some version of "If only developers cared more about accessibility..."? This narrative is unfair, and it misrepresents the real problem. Products aren't inaccessible due to individual laziness, but due to organizational issues. Most accessibility issues originate in requirements, design, and organizational posture, but the onus tends to fall on the last person to touch the product. 
 
 ## The Agile Illusion: Scrumfall? Wagile?
 
 ![Ron Burgundy - By 'agile' you mean 'waterfall in sprints'?](/assets/images/blog/sprints.webp)
 
-Many tech companies tout their agile methodologies such as daily stand-ups, sprint planning, iterative design - it all sounds great, but the reality often feels like waterfall projects timeboxed to two-week sprints. This "Scrumfall" approach combines the sequential phases of waterfall with the time constraints of Scrum, without embracing true agile collaboration. We're still in linear product development, with engineers at the end of the process. This approach leads to compressed timelines, more bureaucracy, and lack of collaboration, where it's easy to point the finger at the last person to touch the product when things go wrong.
+Lots of companies say they're agile. They have the stand-ups, the sprint planning, and the iterative design, and it all sounds great. In practice, it's often a waterfall project timeboxed into two-week sprints, with engineers still at the end of the line.
 
-When it comes to accessibility, these "Wagile" processes break down even further. Product requirements may include vague accessibility stories like "As a user, I want WCAG 2.1 AA compliance." Designs may be finalized without accessibility annotations or clear communication of intent.
+When it comes to accessibility, these "Wagile" processes break down even further. Organizations with low accessibility maturity, or compressed product deadlines, may produce product requirements like "As a user, I want WCAG 2.1 AA compliance," which tells a designer or a developer exactly nothing about what to build.
 
 Imagine being a developer in this scenario. You're the last link in a chain where accessibility was an afterthought or wasn't properly planned for, and now, you're tasked with retrofitting accessibility into a nearly complete product.
 
 What appears as "resistance" or "laziness" is often just the inevitable result of a broken process.
 
-## Collective Responsibility: Setting the Stage for Systemic Solutions
+## Collective Responsibility
 
-While developers often bear the brunt of accessibility criticisms, it's crucial to understand that accessibility shortfalls occur across the entire product development lifecycle. According to research from DeQue, a staggering [67% of accessibility defects originate in the design phase](https://www.deque.com/blog/is-closing-the-web-accessibility-design-development-gap-a-bridge-too-far/#:~:text=But%2067%25%20of%20accessibility%20issues,do%20we%20cross%20that%20chasm?) - long before developers write a single line of code.
+While developers often bear the brunt of accessibility criticisms, it's crucial to understand that accessibility shortfalls occur across the entire product development lifecycle. According to a case study from Deque, a staggering [67% of accessibility defects originate in the design phase](https://www.deque.com/blog/is-closing-the-web-accessibility-design-development-gap-a-bridge-too-far/#:~:text=But%2067%25%20of%20accessibility%20issues,do%20we%20cross%20that%20chasm?) - long before developers write a single line of code.
 
 <figure class="light-bg">
 <img src="/assets/images/blog/defects-by-phase.png" alt="DeQue chart, showing software development lifecycle, indicating 67% of accessibility defects originate in design.">
-<figcaption>DeQue case study indicating that the bulk of accessibility defects originate in design.</figcaption>
+<figcaption>Deque case study indicating that the bulk of accessibility defects originate in design.</figcaption>
 </figure>
 
-To truly understand the accessibility challenge, we must acknowledge the role-specific failures that contribute to systemic barriers:
+Here's how it plays out with something common, like filtering a list of results:
 
-*   **Incomplete User Stories:** A product manager may write a user story like "As a user, I want to filter results," with no mention of keyboard navigation or screen reader compatibility. Accessibility may not be included as a core and specific requirement.
+1. **The product manager** writes, "As a user, I want to filter results." The story doesn't mention keyboards or screen readers.
+2. **The designer** creates a custom dropdown that meets the requirements. The design doesn't show what it looks like with keyboard focus, or how it should behave.
+3. **The developer** has to guess. Should a screen reader announce the selection? Should it say that the results changed? Where does focus go?
 
-*   **Design Gaps:** A designer might create a visually appealing custom dropdown but overlook essential accessibility features like focus states and ARIA attributes. Accessibility is not consistently factored into the design process.
+If the developer guesses wrong, a screen reader user can't filter the results. That's a filter that doesn't work, and it's a bug like any other.
 
-*   **Developer Guesswork:** Consequently, developers are left to guess about accessibility requirements. Should the dropdown announce selections? Should filter actions trigger screen reader notifications? This inconsistency forces developers into a no-win situation.
-
-The cumulative result is a product that excludes users with disabilities.
-
-As accessibility specialists, we often say, "accessibility is a team effort." This means we must move beyond individual blame and recognize that accessibility failures are often systemic, requiring collective solutions. By understanding how each role contributes to the problem, we can begin to implement the strategic interventions needed to transform our approach to accessibility.
+Everyone in this process introduced an unintentional gap, leading to a product that excludes users. 
 
 ### Shifting from Reactive to Proactive Approaches
 
-Most organizations remain frustratingly reactive when addressing accessibility, identifying and fixing issues only after development is underway, or worse, after product launch. The cost of this reactive approach is significant. What might have been a simple design adjustment becomes an expensive, time-consuming retrofit. Read Karl Grove's [Understanding the cost of not being accessible](https://karlgroves.com/understanding-the-cost-of-not-being-accessible/), which takes a stab at breaking down the costs and ROI of accessibility.
+Most organizations remain frustratingly reactive when addressing accessibility, identifying and fixing issues only after development is underway, or worse, after product launch. The cost of this reactive approach is high. What might have been a simple design adjustment becomes an expensive, time-consuming retrofit. Read Karl Grove's [Understanding the cost of not being accessible](https://karlgroves.com/understanding-the-cost-of-not-being-accessible/), which takes a stab at breaking down the costs and ROI of accessibility.
 
-A strategic approach involves integrating accessibility expertise throughout the entire development lifecycle, from leadership decisioning to implementation. Organizations that prioritize accessibility establish consistent practices across all roles, with accessibility experts guiding the process:
+A strategic approach involves integrating accessibility expertise throughout the entire development lifecycle, from leadership decision-making to implementation. Organizations that prioritize accessibility establish consistent practices across all roles, with accessibility experts guiding the process:
 
-*   **Explicit Accessibility Requirements:** Product managers should embed accessibility requirements directly into user stories, such as: "As a keyboard-only user, I need to navigate through search filters using standard keyboard controls" or "As a screen reader user, I need to be notified when search results update."
+### 1. Product managers: write a requirement someone can build
 
-*   **Comprehensive Design Specifications:** Designers should provide detailed specifications that communicate intent and consistently include focus states, content structure, ARIA roles, expected screen reader announcements, and keyboard interaction patterns.
+Swap the WCAG line for what a person actually needs to do. Feel free to steal these:
 
-*   **Strategic Knowledge Dissemination:** Rather than focusing solely on developer training, accessibility knowledge should be strategically distributed throughout the organization. This means providing specialized guidance tailored to each role's needs, empowering everyone to contribute to inclusive outcomes.
+- "As a keyboard-only user, I need to navigate the search filters using standard keyboard controls."
+- "As a screen reader user, I need to be told when the search results update."
 
-*   **Incentive Alignment:** Working with leadership, accessibility experts can help ensure that accessibility achievements are recognized and rewarded with the same enthusiasm as other technical accomplishments. This means incorporating accessibility metrics into performance reviews and celebrating successes across the organization.
+A developer can build to those, and a tester can say whether they pass. They also tell the designer that there's something to design, which the original story never did.
 
-When accessibility considerations are consistently integrated at every stage of development, and when accessibility experts act as allies and strategic partners rather than solely as "reviewers", organizations can effectively transform the "lazy developer" narrative into one of shared responsibility and collective success. This proactive approach drives lasting cultural change, making accessibility a core value and not an afterthought.
+### 2. Designers: put the intent in the file
+
+Note the heading levels, the focus order, the keyboard behavior, and what a screen reader should announce. A developer shouldn't have to ask. If you aren't sure of the answer, the design review is the right time to work it out. It's a lot cheaper to move a box in a design file than to rebuild a component.
+
+### 3. Developers: ask before you guess
+
+If the story or the design doesn't cover it, push back early. The question can be simple: "How should this work with a keyboard, and what should a screen reader say?" If nobody can answer, the work isn't ready to build.
+
+### 4. Accessibility specialists: get involved before testing
+
+If the first thing a team gets from us is a list of defects, we showed up too late. Join the design review, and teach each role what it needs. A product manager doesn't have to learn ARIA. They do have to write a clear requirement. Training only the developers just reinforces the idea that this is their problem.
+
+It also helps to show up as a partner and not only as the reviewer. Teams ask more questions, and ask them sooner, when the answer isn't always a list of what they got wrong.
+
+### 5. Leaders: make it part of the job
+
+Put accessibility in the Definition of Ready and the Definition of Done. Give it time in the sprint, and recognize it in performance reviews. Celebrate it the way you'd celebrate any other technical win. If nobody measures it, people will figure out pretty quickly that it isn't a priority.
+
+### 
 
 ### Tackling the whole problem
 
 Implementing collective responsibility when we encounter an accessibility issue, rather than asking "why didn't the developer fix this?", we should examine the entire process that produced the failure.
 
-Consider a common accessibility issue: a heading that isn't properly marked up in HTML. Instead of placing blame, trace the journey:
+Try this with something from your backlog. Pick one accessibility defect, like text that looks like a heading but isn't marked up as one, and ask these in order:
 
-*   **Process Examination:** Was the heading structure clearly documented in requirements? Did designers annotate their mockups to indicate heading levels? Was there a design walkthrough where this was discussed?
+1. Did the requirements say anything about page structure?
+2. Did the design mark which text was a heading, and at what level?
+3. Did anyone walk through the design with the developer?
+4. Does the team know why headings matter?
+5. Was there time in the sprint to get it right?
 
-*   **Knowledge Assessment:** Do team members across disciplines understand why proper heading structure matters? Does everyone have access to accessibility guidelines and training?
+The first "no" is where to start. If they're all "yes," then it may just be a coding mistake. Those happen too. Fix it and move on.
 
-*   **Procedural Integration:** Does the Definition of Ready include accessibility requirements? Does the Definition of Done include accessibility testing? Are there checkpoints throughout development where accessibility is verified?
+This won't catch everything, because no process does. It will help you stop fixing the same defect over and over.
 
-*   **Cultural Evaluation:** Does leadership emphasize the importance of accessibility? Is time explicitly allocated for accessibility implementation?
+So next time something fails, don't start with who built it. Start with where it first went wrong.
 
-When a component fails accessibility testing, the problem rarely begins and ends with developer implementation. By examining these broader questions, we can identify systemic breakdowns and address the root causes rather than symptoms.
-
-### Moving Forward: From Blame to Collaboration
-
-Shifting our perspective from blame to collaboration isn't just a mindset shift, but the key to lasting accessibility change. Organizations must move beyond pointing fingers and start integrating accessibility into every phase of development. The question isn't "Why didn't the developer fix this?" but rather, "How can we prevent these failures in the first place?"
-
-When organizations embrace collective responsibility for accessibility, they not only create more inclusive products but also improve their overall development processes in several key ways:
-
-*   **Increased team knowledge:** When accessibility becomes everyone's responsibility, team members naturally develop a broader understanding of inclusive design principles that benefit all aspects of product development.
-
-*   **Faster problem-solving:** As accessibility knowledge spreads throughout the team, identifying and fixing issues becomes more efficient. Problems that once required specialist intervention can be addressed directly by team members who encounter them.
-
-*   **Enhanced collaboration:** A shared commitment to accessibility naturally fosters better communication and teamwork across disciplines, breaking down the silos that often lead to accessibility failures in the first place.
-
-The path to truly accessible products begins by dismantling the "lazy developer" myth and cultivating a culture of collective responsibility. Because when accessibility becomes everyone's responsibility, we transform not just our products, but our entire approach to digital innovation and inclusion.
+###
